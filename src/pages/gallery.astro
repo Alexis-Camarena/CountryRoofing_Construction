@@ -86,12 +86,41 @@ const projects = [
         </div>
       </div>
     </div>
+    
 
     <div class="gallery-hero__caption">
       <span>Featured Project</span>
       <strong>Residential Roof Replacement</strong>
     </div>
   </section>
+
+
+    <!-- Trust Bar -->
+  <section class="trust-bar">
+    <div class="container trust-bar-inner">
+      <div class="trust-item">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Licensed &amp; Insured</span>
+      </div>
+      <div class="trust-item">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>15+ Years Experience</span>
+      </div>
+      <div class="trust-item">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span>Free Estimates</span>
+      </div>
+      <div class="trust-item">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Warranty Backed</span>
+      </div>
+      <div class="trust-item">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Locally Owned</span>
+      </div>
+    </div>
+  </section>
+
 
   <section class="gallery-projects" id="projects">
     
@@ -112,15 +141,6 @@ const projects = [
               <h2>{project.title}</h2>
               <p>{project.description}</p>
             </div>
-
-            {/* <div class="project-card__photos">
-              {project.images.slice(0, 4).map((image, i) => (
-                <a href={`/images/${image}`} target="_blank" rel="noopener noreferrer">
-                  <img src={`/images/${image}`} alt={`${project.title} photo ${i + 1}`} loading="lazy" />
-                </a>
-              ))}
-            </div> */}
-
 
             <div class="project-card__photos pswp-gallery">
               {project.images.slice(0, 4).map((image, i) => {
@@ -186,6 +206,7 @@ const projects = [
 
   lightbox.init();
 </script>
+
 <style>
 
   /* Gallery Hero */
@@ -245,11 +266,17 @@ const projects = [
     }
 
     .hero__overlay--gallery {
-      background: linear-gradient(
+      background:
+      linear-gradient(
         90deg,
-        rgba(8, 18, 35, 0.93) 0%,
-        rgba(15, 35, 62, 0.78) 62%,
-        rgba(15, 35, 62, 0.48) 100%
+        rgba(5, 12, 24, 0.94) 0%,
+        rgba(5, 12, 24, 0.54) 55%,
+        rgba(5, 12, 24, 0.3) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(5, 12, 24, 0.22) 0%,
+        rgba(5, 12, 24, 0.8) 100%
       );
     }
 
@@ -260,7 +287,8 @@ const projects = [
 
   @media (max-width: 600px) {
     .hero--gallery {
-      background-position: 68% center;
+      background-position: 20% center;
+      
     }
 
     .hero__overlay--gallery {
@@ -401,7 +429,7 @@ const projects = [
     flex-wrap: wrap;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     .project-card__photos {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -411,17 +439,43 @@ const projects = [
     }
   }
 
-  @media (max-width: 480px) {
-    .project-card__photos {
-      grid-template-columns: 1fr;
+  @media (max-width: 600px) {
+
+    .hero--gallery {
+      background-size: cover;
+      background-position: center center;
     }
 
+    .hero__overlay--gallery {
+      background: rgba(8, 18, 35, 0.68);
+    }
+
+    .gallery-hero__caption {
+      display: none;
+    }
+
+    .project-card__photos {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
     .page-hero {
       padding: 4.5rem 0 2.5rem;
     }
 
     .page-hero-content p {
       font-size: 1rem;
+    }
+
+    .project-card {
+      padding: 0.875rem;
+    }
+
+    .project-card__header h2 {
+      font-size: 1.35rem;
+    }
+
+    .gallery-thumb__overlay {
+      font-size: 1.5rem;
     }
   }
 </style>

@@ -15,23 +15,34 @@ import Footer from '../components/Footer.astro';
 
   <main id="main-content">
 
-  <!-- Page Hero -->
   <!-- About Hero -->
-  <section class="hero-var hero--about">
+  <section class="hero height hero--about">
     <div class="hero__overlay hero__overlay--about"></div>
-
     <div class="container">
-      <div class="hero__content hero__content--center">
-        <h1 class="hero__title">
-          ABOUT US
+      <div class="hero__content hero__content--right">
+        <p class="hero__eyebrow">
+          LOCAL CREW <span>•</span> 15+ YEARS EXPERIENCE
+        </p>
+
+        <h1 class="hero__title hero__title--shadow">
+          Built on experience.<br />
+          Rooted in Michigan.
         </h1>
 
-        <p class="hero__description">
-          Built on experience, straightforward service, and work made to last.
+        <p class="hero__description hero__description--shadow">
+          Country Roofing & Construction is a local Southwest Michigan company
+          helping homeowners protect and improve their properties with
+          straightforward service and dependable workmanship.
         </p>
+
+        <div class="hero__actions">
+          <a href="/estimate" class="btn btn--cta">SEE OUR WORK</a>
+        </div>
       </div>
     </div>
   </section>
+
+  
 
   <!-- About Intro -->
   <section class="section">
@@ -146,10 +157,6 @@ import Footer from '../components/Footer.astro';
         rgba(5, 12, 24, 0.72)
       );
   }
-  
-  
-
-  
 
   .about-grid {
     display: grid;
